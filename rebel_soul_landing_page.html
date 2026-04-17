@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>REBEL_SOUL | THE DIGITAL REBEL’S MANIFESTO</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700;900&amp;family=Inter:wght@300;400;600&amp;family=Manrope:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#5e5f60",
+                    "outline-variant": "#494847",
+                    "on-primary-fixed": "#000000",
+                    "primary-dim": "#ea000e",
+                    "on-error-container": "#ffb2b9",
+                    "secondary-fixed-dim": "#ffb0a3",
+                    "surface-container-low": "#131313",
+                    "error": "#ff6e84",
+                    "on-surface": "#ffffff",
+                    "tertiary": "#f9f9f9",
+                    "tertiary-fixed": "#ffffff",
+                    "on-background": "#ffffff",
+                    "surface-container-highest": "#262626",
+                    "surface-tint": "#ff8e80",
+                    "on-tertiary-fixed": "#4f5051",
+                    "primary-fixed-dim": "#ff5b4b",
+                    "tertiary-container": "#ebebeb",
+                    "on-secondary-fixed": "#700100",
+                    "outline": "#777575",
+                    "surface": "#0e0e0e",
+                    "on-error": "#490013",
+                    "secondary": "#ff725e",
+                    "on-secondary-container": "#fff6f4",
+                    "tertiary-fixed-dim": "#f0f1f1",
+                    "on-tertiary-fixed-variant": "#6c6d6e",
+                    "on-tertiary-container": "#555757",
+                    "on-primary": "#650002",
+                    "background": "#0e0e0e",
+                    "surface-bright": "#2c2c2c",
+                    "error-container": "#a70138",
+                    "primary-container": "#ff7766",
+                    "on-primary-fixed-variant": "#610002",
+                    "on-surface-variant": "#adaaaa",
+                    "tertiary-dim": "#ebebeb",
+                    "surface-variant": "#262626",
+                    "surface-container": "#1a1919",
+                    "secondary-container": "#c00100",
+                    "error-dim": "#d73357",
+                    "on-secondary": "#4a0000",
+                    "surface-container-high": "#201f1f",
+                    "inverse-primary": "#c10009",
+                    "surface-dim": "#0e0e0e",
+                    "inverse-surface": "#fcf8f8",
+                    "on-primary-container": "#4f0001",
+                    "secondary-fixed": "#ffc4ba",
+                    "on-secondary-fixed-variant": "#a60100",
+                    "inverse-on-surface": "#565554",
+                    "primary-fixed": "#ff7766",
+                    "surface-container-lowest": "#000000",
+                    "primary": "#ff8e80",
+                    "secondary-dim": "#eb0000"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Inter"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+/* ── Scroll Reveal ──────────────────────────────────────── */
+[data-reveal] {
+    opacity: 0;
+    transition: opacity 0.8s cubic-bezier(0.4,0,0.2,1),
+                transform 0.8s cubic-bezier(0.4,0,0.2,1);
+    }
+[data-reveal="fade-up"]   { transform: translateY(60px); }
+[data-reveal="fade-left"]  { transform: translateX(-60px); }
+[data-reveal="fade-right"] { transform: translateX(60px); }
+[data-reveal="zoom"]       { transform: scale(0.88); }
+[data-reveal].revealed {
+    opacity: 1;
+    transform: none;
+    }
+/* stagger children */
+[data-stagger] > * {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.6s cubic-bezier(0.4,0,0.2,1),
+                transform 0.6s cubic-bezier(0.4,0,0.2,1);
+    }
+[data-stagger].revealed > *:nth-child(1) { transition-delay: 0.05s; }
+[data-stagger].revealed > *:nth-child(2) { transition-delay: 0.15s; }
+[data-stagger].revealed > *:nth-child(3) { transition-delay: 0.25s; }
+[data-stagger].revealed > *:nth-child(4) { transition-delay: 0.35s; }
+[data-stagger].revealed > *:nth-child(5) { transition-delay: 0.45s; }
+[data-stagger].revealed > * { opacity:1; transform:none; }
+/* ── Counter digits ────────────────────────────────────── */
+.count-up { font-variant-numeric: tabular-nums; }
+/* ── Marquee ───────────────────────────────────────────── */
+@keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+    }
+.marquee-track {
+    display: flex;
+    white-space: nowrap;
+    animation: marquee 18s linear infinite;
+    }
+/* ── Timeline ──────────────────────────────────────────── */
+.timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, #ff1a1a 20%, #ff1a1a 80%, transparent);
+    transform: translateX(-50%);
+    }
+/* Material Symbols */
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+.japanese-watermark {
+    writing-mode: vertical-rl;
+    text-orientation: upright
+    }
+.grain-overlay {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDd-Ab_XBh29VFeHU3Q1FifFBBphAGnVq0hOsnSiq0gukw94ZjTNTw72Bk97a1jQipFYgNW_hGbHVdAEpUfACNxnFzjlduAqz8oKn57t6djCPcLjurB_UNH55PAlCJJLR_IYnBU2usMvIJSsmxonmqeXo41wyoN8c-RvF084CWcUxd9ROscQAEFk-AGimUMIueZkLdkzpERslaAGAIwI0_8NHk0G--LIjXSwC2vQQ3j_Rb8uFHp4sukY7jVsqv6gHEdukMltUI9Qg);
+    opacity: 0.05;
+    pointer-events: none
+    }
+/* ── Red Flame Canvas ───────────────────────────────────── */
+#flame-canvas {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 220px;
+    z-index: 99;
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity 0.4s ease;
+    }</style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary-fixed overflow-x-hidden">
+<!-- Top Navigation Shell -->
+<nav class="bg-neutral-950/80 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-[0_0_30px_rgba(255,26,26,0.15)] flex justify-between items-center w-full px-6 py-4 max-w-full border-b border-white/5">
+<div class="text-2xl font-black tracking-tighter text-red-600 italic">REBEL_SOUL</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-['Space_Grotesk'] uppercase tracking-tighter font-bold text-sm text-red-500 border-b-2 border-red-600 pb-1" href="#">MISSION</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-tighter font-bold text-sm text-neutral-400 hover:text-white transition-colors hover:scale-105 hover:text-red-500 transition-all duration-200" href="#">ARSENAL</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-tighter font-bold text-sm text-neutral-400 hover:text-white transition-colors hover:scale-105 hover:text-red-500 transition-all duration-200" href="#">LEGACY</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-tighter font-bold text-sm text-neutral-400 hover:text-white transition-colors hover:scale-105 hover:text-red-500 transition-all duration-200" href="#">JOIN</a>
+</div>
+<button class="bg-primary text-on-primary-fixed px-6 py-1 font-headline font-black text-sm hover:bg-white transition-all">ENTER</button>
+<div class="absolute bottom-0 left-0 bg-gradient-to-b from-red-600/10 to-transparent h-[2px] w-full"></div>
+</nav>
+<!-- 1. HERO SECTION -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-surface-dim">
+<!-- Environmental Depth Background -->
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-tr from-secondary-container/40 via-surface-dim to-surface-dim"></div>
+<div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-black to-transparent"></div>
+<!-- Smoke Placeholder -->
+<div class="absolute top-1/4 -left-20 w-96 h-96 bg-primary-dim/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-primary-dim/10 rounded-full blur-[120px]"></div>
+</div>
+<div class="container mx-auto px-6 relative z-10 flex flex-col items-center text-center" data-reveal="fade-up">
+<div class="relative mb-8">
+<img alt="Rebel Protagonist" class="w-64 h-64 md:w-96 md:h-96 object-cover rounded-lg border-2 border-primary/20 shadow-[0_0_50px_rgba(255,26,26,0.3)] filter grayscale contrast-125" data-alt="dramatic cinematic portrait of a hooded figure in a straw hat, face obscured by shadows, glowing red atmospheric backlighting, smoke swirls" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcFfoeq4ZwogbUpWvgXFFcSQTMQr-cJaaeicVit0BN7Is2kCyGxN8-loA5vzCkwzOMnhAxGRkOjsD5G0x_eHusI_apnC68fIsO08VZt0EcocQcCdVrljHMGqX5GkKUmku0Ej9U_CfEQFACDfSLdRXuZejPZZCkJBOyElbj2_Syh1FB0svsFjT9ABWJlWBI34pQXGyq5MTWiQmddtlJ4s2zuoZlBJ1AUx83dhMiQ-FjYMebf15GbaLNSBbTWnqyzBPdbjMOmk649w"/>
+<div class="absolute -bottom-4 -right-4 bg-primary text-on-primary-fixed px-4 py-2 font-headline font-black italic -rotate-3 border-4 border-black">
+                    自由 - FREEDOM
+                </div>
+</div>
+<h1 class="font-headline text-6xl md:text-9xl font-black uppercase tracking-tighter leading-none mb-4 text-white drop-shadow-2xl">
+                YOU CAN'T STOP <span class="text-primary-dim">DREAMING</span>
+</h1>
+<p class="font-body text-on-surface-variant text-lg md:text-2xl max-w-2xl mb-12 tracking-wide">
+                Build. Create. Dominate. The digital seas belong to those who dare to claim them.
+            </p>
+<button class="group relative px-12 py-5 bg-primary text-on-primary-fixed font-headline font-black text-xl uppercase tracking-widest hover:scale-105 active:scale-95 transition-all">
+<span class="relative z-10">Get Started</span>
+<div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity"></div>
+<div class="absolute inset-0 shadow-[0_0_30px_rgba(255,142,128,0.4)] opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</button>
+</div>
+<!-- Vertical Decorative Text -->
+<div class="hidden xl:block absolute top-1/2 left-10 -translate-y-1/2 japanese-watermark text-on-surface-variant/10 text-7xl font-black">
+            海賊王に俺はなる
+        </div>
+</section>
+<!-- ─────────────────────────────────────────────────── -->
+<!-- 2. STATS COUNTER SECTION                             -->
+<!-- ─────────────────────────────────────────────────── -->
+<section class="py-20 bg-surface-container-lowest relative overflow-hidden">
+  <!-- decorative red line top -->
+  <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent"></div>
+  <div class="container mx-auto px-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center" data-stagger>
+
+      <div class="space-y-2 group">
+        <div class="text-5xl md:text-7xl font-headline font-black text-primary count-up" data-target="84200" data-suffix="+">0</div>
+        <div class="h-[2px] w-12 bg-primary mx-auto group-hover:w-20 transition-all duration-500"></div>
+        <p class="font-label text-on-surface-variant text-sm uppercase tracking-widest mt-2">Rebels Joined</p>
+      </div>
+
+      <div class="space-y-2 group">
+        <div class="text-5xl md:text-7xl font-headline font-black text-white count-up" data-target="3100" data-suffix="+">0</div>
+        <div class="h-[2px] w-12 bg-white mx-auto group-hover:w-20 transition-all duration-500"></div>
+        <p class="font-label text-on-surface-variant text-sm uppercase tracking-widest mt-2">Projects Launched</p>
+      </div>
+
+      <div class="space-y-2 group">
+        <div class="text-5xl md:text-7xl font-headline font-black text-primary count-up" data-target="99" data-suffix="%">0</div>
+        <div class="h-[2px] w-12 bg-primary mx-auto group-hover:w-20 transition-all duration-500"></div>
+        <p class="font-label text-on-surface-variant text-sm uppercase tracking-widest mt-2">Mission Success</p>
+      </div>
+
+      <div class="space-y-2 group">
+        <div class="text-5xl md:text-7xl font-headline font-black text-white count-up" data-target="7" data-suffix=" Seas">0</div>
+        <div class="h-[2px] w-12 bg-white mx-auto group-hover:w-20 transition-all duration-500"></div>
+        <p class="font-label text-on-surface-variant text-sm uppercase tracking-widest mt-2">Oceans Conquered</p>
+      </div>
+
+    </div>
+  </div>
+  <div class="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent"></div>
+</section>
+
+<!-- ─────────────────────────────────────────────────── -->
+<!-- 3. ABOUT SECTION                                     -->
+<!-- ─────────────────────────────────────────────────── -->
+<!-- 2. ABOUT SECTION -->
+<section class="py-24 bg-surface-container relative overflow-hidden">
+<div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-16">
+<div class="w-full md:w-1/2 relative" data-reveal="fade-left">
+<div class="absolute -top-10 -left-10 text-primary-dim opacity-20 text-9xl font-black japanese-watermark">夢</div>
+<img alt="Aesthetic Background" class="w-full aspect-square object-cover grayscale brightness-50 border-l-4 border-primary" data-alt="abstract dark red ink splatters on black background, organic flowing shapes, cinematic texture, high contrast" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmpGax7XqEbp6eg4I1UPBPQKDZVrzvf87pDwsiX7Xxz-Z2qWURgaPc6mcPnNe2BOD9GNngA5v7mlvjWPILG5_CUNPPrnM2dxXPIaFhctXyLr4l7j1xTtgO7ybZvdNpnXbUClf0MAJKl2jqJkCAjv3K20hM9jcsg1Y4TF2z-dadM2n1Xl8kFv6veVr9gH3ImINCcqPUs3mnw40Y-3g_qrtXP-iVWIYFLvNdCDyigBA8PDfoTZxKoJpTJX1uuzwpuiPvpqHM-jpjeg"/>
+<div class="absolute bottom-8 right-8 bg-surface-bright p-8 border-l-8 border-primary">
+<p class="font-headline text-3xl font-bold leading-tight">THE ANARCHY <br/>OF DESIGN.</p>
+</div>
+</div>
+<div class="w-full md:w-1/2 space-y-8" data-reveal="fade-right">
+<div class="h-1 w-24 bg-primary"></div>
+<h2 class="font-headline text-5xl md:text-7xl font-black uppercase leading-none">
+                    NOT JUST A PRODUCT. <br/><span class="text-on-surface-variant">IT'S A MINDSET.</span>
+</h2>
+<p class="text-on-surface-variant text-xl leading-relaxed max-w-xl">
+                    We don't build for the masses. We build for the architects of the new world. The rebels who refuse to fit into the standard grid. 
+                </p>
+<div class="flex gap-4">
+<div class="px-4 py-1 bg-secondary-container/20 text-primary font-bold text-xs -rotate-2 border border-primary/20">MANIFESTO</div>
+<div class="px-4 py-1 bg-secondary-container/20 text-primary font-bold text-xs rotate-1 border border-primary/20">REBELLION</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ───────────────────────────────────────────────────── -->
+<!-- 4. THE PATH — ABNORMAL EDITION                        -->
+<!-- ───────────────────────────────────────────────────── -->
+<section class="relative overflow-hidden bg-black py-0" id="path-section">
+
+  <!-- ambient blood-red glow pools -->
+  <div class="pointer-events-none absolute -top-40 left-1/4 w-[600px] h-[600px] bg-red-900/20 rounded-full blur-[140px]"></div>
+  <div class="pointer-events-none absolute bottom-20 right-0 w-[500px] h-[400px] bg-primary-dim/15 rounded-full blur-[120px]"></div>
+
+  <!-- SECTION HEADER — slams in from the left edge -->
+  <div class="relative border-b border-white/5 py-20 overflow-hidden" data-reveal="fade-up">
+    <!-- giant kanji bleeding off right -->
+    <span class="japanese-watermark pointer-events-none select-none absolute -right-8 top-0 bottom-0 text-[14rem] font-black text-primary/5 leading-none" aria-hidden="true">道</span>
+    <div class="container mx-auto px-6 md:px-12">
+      <div class="flex items-end gap-6">
+        <!-- sideways label -->
+        <span class="hidden md:block font-label text-[10px] tracking-[0.4em] text-primary uppercase rotate-180" style="writing-mode:vertical-rl">THE PATH</span>
+        <div>
+          <p class="font-label text-xs tracking-[0.4em] text-primary/60 uppercase mb-2">// Manifesto Protocol</p>
+          <h2 class="font-headline text-7xl md:text-[9rem] font-black uppercase leading-none tracking-tighter text-white">
+            THE<br><span class="text-primary" style="text-shadow:0 0 60px rgba(255,26,26,0.5)">PATH.</span>
+          </h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 01 — AWAKEN -->
+  <div class="relative min-h-[360px] flex items-stretch border-b border-white/5 group overflow-hidden" data-reveal="fade-left">
+    <!-- Red diagonal slash overlay -->
+    <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+      <div class="absolute top-0 left-[55%] w-[3px] h-full bg-primary/40 rotate-[8deg] origin-top"></div>
+    </div>
+    <!-- Phase number — giant, ghosted, bled off left -->
+    <div class="absolute -left-6 top-1/2 -translate-y-1/2 font-headline font-black text-[16rem] leading-none text-white/[0.025] select-none pointer-events-none" aria-hidden="true">01</div>
+
+    <!-- Left: full-bleed colored panel -->
+    <div class="w-2 md:w-16 bg-primary flex-shrink-0 relative">
+      <span class="hidden md:flex japanese-watermark absolute inset-0 items-center justify-center font-black text-black/30 text-4xl select-none">覚</span>
+    </div>
+
+    <!-- Content -->
+    <div class="flex-1 flex flex-col md:flex-row items-center px-8 md:px-16 py-16 gap-12 relative z-10">
+      <div class="md:w-2/3">
+        <div class="flex items-center gap-4 mb-4">
+          <span class="font-headline font-black text-6xl md:text-8xl text-primary/20 leading-none select-none">01</span>
+          <div>
+            <p class="font-label text-[10px] tracking-[0.5em] text-primary uppercase">Phase One</p>
+            <h3 class="font-headline text-4xl md:text-6xl font-black uppercase leading-none text-white group-hover:text-primary transition-colors duration-300">AWAKEN</h3>
+          </div>
+        </div>
+        <p class="text-on-surface-variant text-lg leading-relaxed max-w-lg border-l-2 border-primary/30 pl-4">Reject the default. Question the system. The first step is realizing the map was drawn by someone else — and you were never meant to follow it.</p>
+      </div>
+      <div class="md:w-1/3 flex flex-col gap-3 text-right">
+        <div class="font-label text-[10px] tracking-[0.3em] text-primary/40 uppercase">Core Directive</div>
+        <div class="font-headline text-2xl font-black uppercase text-white/80">Break Free</div>
+        <div class="w-full h-[1px] bg-gradient-to-l from-primary/60 to-transparent"></div>
+        <div class="font-label text-xs text-on-surface-variant/60">Entry Point ∞ Zero</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 02 — BUILD -->
+  <div class="relative min-h-[360px] flex items-stretch border-b border-white/5 group overflow-hidden bg-surface-container-low/40" data-reveal="fade-right">
+    <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+      <div class="absolute top-0 right-[40%] w-[2px] h-full bg-primary/20 -rotate-[6deg] origin-bottom"></div>
+      <div class="absolute top-0 right-[41%] w-[1px] h-full bg-white/5 -rotate-[6deg] origin-bottom"></div>
+    </div>
+    <div class="absolute -right-6 top-1/2 -translate-y-1/2 font-headline font-black text-[16rem] leading-none text-white/[0.025] select-none pointer-events-none" aria-hidden="true">02</div>
+
+    <!-- Content — right-aligned -->
+    <div class="flex-1 flex flex-col md:flex-row-reverse items-center px-8 md:px-16 py-16 gap-12 relative z-10">
+      <div class="md:w-2/3">
+        <div class="flex items-center gap-4 mb-4 flex-row-reverse md:flex-row">
+          <span class="font-headline font-black text-6xl md:text-8xl text-white/10 leading-none select-none">02</span>
+          <div class="text-right md:text-left">
+            <p class="font-label text-[10px] tracking-[0.5em] text-primary uppercase">Phase Two</p>
+            <h3 class="font-headline text-4xl md:text-6xl font-black uppercase leading-none text-white group-hover:text-primary transition-colors duration-300">BUILD</h3>
+          </div>
+        </div>
+        <p class="text-on-surface-variant text-lg leading-relaxed max-w-lg border-r-2 border-primary/30 pr-4 text-right">Forge your weapons from code and creativity. Every pixel is a declaration. Every function is a battle cry. We don't prototype — we detonate.</p>
+      </div>
+      <div class="md:w-1/3 flex flex-col gap-3">
+        <div class="font-label text-[10px] tracking-[0.3em] text-primary/40 uppercase">Core Directive</div>
+        <div class="font-headline text-2xl font-black uppercase text-white/80">Forge & Forge</div>
+        <div class="w-full h-[1px] bg-gradient-to-r from-primary/60 to-transparent"></div>
+        <div class="font-label text-xs text-on-surface-variant/60">Weapon Status ∞ Armed</div>
+      </div>
+    </div>
+
+    <!-- Right accent bar -->
+    <div class="w-2 md:w-16 bg-surface-bright flex-shrink-0 border-l border-primary/30 relative">
+      <span class="hidden md:flex japanese-watermark absolute inset-0 items-center justify-center font-black text-primary/20 text-4xl select-none">築</span>
+    </div>
+  </div>
+
+  <!-- PHASE 03 — DOMINATE -->
+  <div class="relative min-h-[360px] flex items-stretch border-b border-white/5 group overflow-hidden" data-reveal="fade-left">
+    <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+      <!-- full-width red hairline sweep -->
+      <div class="absolute top-[42%] left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent"></div>
+    </div>
+    <div class="absolute -left-6 top-1/2 -translate-y-1/2 font-headline font-black text-[16rem] leading-none text-primary/[0.04] select-none pointer-events-none" aria-hidden="true">03</div>
+
+    <div class="w-2 md:w-16 bg-primary/80 flex-shrink-0 relative">
+      <span class="hidden md:flex japanese-watermark absolute inset-0 items-center justify-center font-black text-black/40 text-4xl select-none">制</span>
+    </div>
+
+    <div class="flex-1 flex flex-col md:flex-row items-center px-8 md:px-16 py-16 gap-12 relative z-10">
+      <div class="md:w-2/3">
+        <div class="flex items-center gap-4 mb-4">
+          <span class="font-headline font-black text-6xl md:text-8xl text-primary/30 leading-none select-none" style="text-shadow:0 0 40px rgba(255,26,26,0.4)">03</span>
+          <div>
+            <p class="font-label text-[10px] tracking-[0.5em] text-primary uppercase">Phase Three</p>
+            <h3 class="font-headline text-4xl md:text-6xl font-black uppercase leading-none text-white group-hover:text-primary transition-colors duration-300">DOMINATE</h3>
+          </div>
+        </div>
+        <p class="text-on-surface-variant text-lg leading-relaxed max-w-lg border-l-2 border-primary pl-4">Launch. Scale. Make them scramble. Claim every frontier before they've drawn the boundary. The digital seas are ours — they just don't know it yet.</p>
+      </div>
+      <div class="md:w-1/3 flex flex-col gap-3 text-right">
+        <div class="font-label text-[10px] tracking-[0.3em] text-primary/40 uppercase">Core Directive</div>
+        <div class="font-headline text-2xl font-black uppercase text-primary" style="text-shadow:0 0 20px rgba(255,26,26,0.4)">Conquer All</div>
+        <div class="w-full h-[1px] bg-gradient-to-l from-primary to-transparent"></div>
+        <div class="font-label text-xs text-on-surface-variant/60">Territory ∞ Unlimited</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 04 — LEGACY -->
+  <div class="relative min-h-[360px] flex items-stretch group overflow-hidden bg-gradient-to-r from-black via-surface-container-low to-black" data-reveal="fade-right">
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+      <!-- corner bracket top-right -->
+      <div class="absolute top-6 right-6 w-12 h-12 border-t-2 border-r-2 border-primary/40"></div>
+      <div class="absolute bottom-6 left-6 w-12 h-12 border-b-2 border-l-2 border-primary/40"></div>
+    </div>
+    <div class="absolute -right-6 top-1/2 -translate-y-1/2 font-headline font-black text-[16rem] leading-none text-white/[0.025] select-none pointer-events-none" aria-hidden="true">04</div>
+
+    <div class="flex-1 flex flex-col md:flex-row-reverse items-center px-8 md:px-16 py-20 gap-12 relative z-10">
+      <div class="md:w-2/3">
+        <div class="flex items-center gap-4 mb-4 flex-row-reverse md:flex-row">
+          <span class="font-headline font-black text-6xl md:text-8xl text-white/10 leading-none select-none">04</span>
+          <div class="text-right md:text-left">
+            <p class="font-label text-[10px] tracking-[0.5em] text-primary uppercase">Phase Four</p>
+            <h3 class="font-headline text-4xl md:text-6xl font-black uppercase leading-none text-white group-hover:text-primary transition-colors duration-300">LEGACY</h3>
+          </div>
+        </div>
+        <p class="text-on-surface-variant text-lg leading-relaxed max-w-lg border-r-2 border-white/10 pr-4 text-right">The greatest rebels aren't remembered for what they broke — but for the worlds they built in the wreckage. Your name. Your rules. Etched in the digital stone.</p>
+      </div>
+      <div class="md:w-1/3 flex flex-col gap-3">
+        <div class="font-label text-[10px] tracking-[0.3em] text-white/20 uppercase">Core Directive</div>
+        <div class="font-headline text-2xl font-black uppercase text-white/60">Be Remembered</div>
+        <div class="w-full h-[1px] bg-gradient-to-r from-white/20 to-transparent"></div>
+        <div class="font-label text-xs text-on-surface-variant/40">End Game ∞ Immortal</div>
+      </div>
+    </div>
+
+    <div class="w-2 md:w-16 bg-surface-container-high flex-shrink-0 relative border-l border-white/5">
+      <span class="hidden md:flex japanese-watermark absolute inset-0 items-center justify-center font-black text-white/10 text-4xl select-none">誉</span>
+    </div>
+  </div>
+
+</section>
+
+<!-- ─────────────────────────────────────────────────── -->
+<!-- 5. FEATURES SECTION                                  -->
+<!-- ─────────────────────────────────────────────────── -->
+<!-- 3. FEATURES SECTION -->
+<section class="py-24 bg-surface-dim relative">
+<div class="container mx-auto px-6">
+<div class="text-center mb-20">
+<h2 class="font-headline text-4xl font-bold uppercase tracking-widest text-primary mb-2">The Arsenal</h2>
+<div class="h-[1px] w-20 bg-primary-dim mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8" data-stagger>
+<!-- Card 1 -->
+<div class="group bg-surface-container-low backdrop-blur-xl p-10 border-t-2 border-transparent hover:border-primary transition-all duration-300 hover:scale-[1.02] hover:bg-surface-bright relative">
+<span class="material-symbols-outlined text-primary text-5xl mb-6" data-icon="terminal">terminal</span>
+<h3 class="font-headline text-2xl font-bold uppercase mb-4">Core Engine</h3>
+<p class="text-on-surface-variant leading-relaxed">Built on the bones of high-performance architecture, optimized for speed and rebellion.</p>
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-100 transition-opacity font-headline text-4xl font-black text-primary">01</div>
+</div>
+<!-- Card 2 -->
+<div class="group bg-surface-container-low backdrop-blur-xl p-10 border-t-2 border-transparent hover:border-primary transition-all duration-300 hover:scale-[1.02] hover:bg-surface-bright relative">
+<span class="material-symbols-outlined text-primary text-5xl mb-6" data-icon="shield_with_heart" style="font-variation-settings: 'FILL' 1;">shield_with_heart</span>
+<h3 class="font-headline text-2xl font-bold uppercase mb-4">Iron Security</h3>
+<p class="text-on-surface-variant leading-relaxed">Encrypted beyond recognition. Your data is your treasure, protected by the strongest crew.</p>
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-100 transition-opacity font-headline text-4xl font-black text-primary">02</div>
+</div>
+<!-- Card 3 -->
+<div class="group bg-surface-container-low backdrop-blur-xl p-10 border-t-2 border-transparent hover:border-primary transition-all duration-300 hover:scale-[1.02] hover:bg-surface-bright relative">
+<span class="material-symbols-outlined text-primary text-5xl mb-6" data-icon="rocket_launch">rocket_launch</span>
+<h3 class="font-headline text-2xl font-bold uppercase mb-4">Warp Speed</h3>
+<p class="text-on-surface-variant leading-relaxed">Deployment that breaks the sound barrier. Scale globally without looking back.</p>
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-100 transition-opacity font-headline text-4xl font-black text-primary">03</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ─────────────────────────────────────────────────── -->
+<!-- 6. CREW CARDS SECTION                               -->
+<!-- ─────────────────────────────────────────────────── -->
+<section class="py-24 bg-surface-container relative overflow-hidden">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-16" data-reveal="fade-up">
+      <h2 class="font-headline text-4xl font-bold uppercase tracking-widest text-primary mb-2">The Crew</h2>
+      <div class="h-[1px] w-20 bg-primary mx-auto"></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8" data-stagger>
+
+      <!-- Card 1 -->
+      <div class="group relative bg-surface-container-high p-8 border-l-4 border-primary/20 hover:border-primary transition-all duration-300 hover:scale-[1.02] overflow-hidden cursor-pointer">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/15 transition-all duration-500"></div>
+        <div class="w-16 h-16 bg-primary/10 border border-primary/30 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-all">
+          <span class="material-symbols-outlined text-primary text-3xl">person</span>
+        </div>
+        <div class="font-label text-xs text-primary uppercase tracking-widest mb-1">Navigator</div>
+        <h3 class="font-headline text-2xl font-black uppercase mb-1">Ren Miyamoto</h3>
+        <p class="text-on-surface-variant text-sm mb-4 leading-relaxed">Charts the course through uncharted digital waters. No compass needed — instinct is enough.</p>
+        <div class="flex gap-2">
+          <span class="px-3 py-1 text-xs font-bold text-primary border border-primary/20 uppercase tracking-wider">Strategy</span>
+          <span class="px-3 py-1 text-xs font-bold text-primary border border-primary/20 uppercase tracking-wider">UX</span>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="group relative bg-surface-container-high p-8 border-l-4 border-primary hover:scale-[1.02] transition-all duration-300 overflow-hidden cursor-pointer md:mt-8">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-2xl group-hover:bg-primary/25 transition-all duration-500"></div>
+        <div class="w-16 h-16 bg-primary/20 border border-primary flex items-center justify-center mb-6">
+          <span class="material-symbols-outlined text-primary text-3xl">anchor</span>
+        </div>
+        <div class="font-label text-xs text-primary uppercase tracking-widest mb-1">The Captain</div>
+        <h3 class="font-headline text-2xl font-black uppercase mb-1">Kaito Mura</h3>
+        <p class="text-on-surface-variant text-sm mb-4 leading-relaxed">Sees three moves ahead. Builds things others said couldn't be built. Laughs while doing it.</p>
+        <div class="flex gap-2">
+          <span class="px-3 py-1 text-xs font-bold bg-primary text-black uppercase tracking-wider">Vision</span>
+          <span class="px-3 py-1 text-xs font-bold bg-primary text-black uppercase tracking-wider">Code</span>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="group relative bg-surface-container-high p-8 border-l-4 border-primary/20 hover:border-primary transition-all duration-300 hover:scale-[1.02] overflow-hidden cursor-pointer">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/15 transition-all duration-500"></div>
+        <div class="w-16 h-16 bg-primary/10 border border-primary/30 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-all">
+          <span class="material-symbols-outlined text-primary text-3xl">brush</span>
+        </div>
+        <div class="font-label text-xs text-primary uppercase tracking-widest mb-1">Artisan</div>
+        <h3 class="font-headline text-2xl font-black uppercase mb-1">Sora Ikeida</h3>
+        <p class="text-on-surface-variant text-sm mb-4 leading-relaxed">Turns raw rebellion into visual poetry. Every pixel is a manifesto. Every color a battle cry.</p>
+        <div class="flex gap-2">
+          <span class="px-3 py-1 text-xs font-bold text-primary border border-primary/20 uppercase tracking-wider">Design</span>
+          <span class="px-3 py-1 text-xs font-bold text-primary border border-primary/20 uppercase tracking-wider">Motion</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────────────── -->
+<!-- 7. MARQUEE TEXT STRIP                               -->
+<!-- ─────────────────────────────────────────────────── -->
+<div class="py-5 bg-primary overflow-hidden relative border-y-2 border-black">
+  <div class="marquee-track">
+    <!-- duplicated for seamless loop -->
+    <span class="inline-flex items-center gap-6 px-4 font-headline font-black text-black text-xl uppercase tracking-widest">BUILD &nbsp;·&nbsp; REBEL &nbsp;·&nbsp; DREAM &nbsp;·&nbsp; DOMINATE &nbsp;·&nbsp; CREATE &nbsp;·&nbsp; CONQUER &nbsp;·&nbsp; DESIGN &nbsp;·&nbsp; DISRUPT &nbsp;·&nbsp; LAUNCH &nbsp;·&nbsp; WIN &nbsp;·&nbsp;&nbsp;</span>
+    <span class="inline-flex items-center gap-6 px-4 font-headline font-black text-black text-xl uppercase tracking-widest">BUILD &nbsp;·&nbsp; REBEL &nbsp;·&nbsp; DREAM &nbsp;·&nbsp; DOMINATE &nbsp;·&nbsp; CREATE &nbsp;·&nbsp; CONQUER &nbsp;·&nbsp; DESIGN &nbsp;·&nbsp; DISRUPT &nbsp;·&nbsp; LAUNCH &nbsp;·&nbsp; WIN &nbsp;·&nbsp;&nbsp;</span>
+  </div>
+</div>
+
+<!-- 4. QUOTE SECTION -->
+<section class="relative py-32 flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Atmospheric Background" class="w-full h-full object-cover opacity-30 grayscale contrast-150" data-alt="dark stormy sky with glowing red light breaking through the clouds, dramatic wide shot, cinematic atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgLiOma07ZVn_RQ5EFfsu2mSKPZxy_8A8R6vtJqQ8F86XNyWGabgq97Tm-rAPOU_iFqyVQiTgsNES9hOOMnnJyxq2YNNoc0Og3IkM5MhIP8YDf40TpnczQSTqrrtcViBuvoPV4PDs-XxS4QGZGOXSkvtXF8F9jdJ7EV0QqjfmQxvhdCQGZttrqGyWULkecvN_qSmitNCCvm4hxW8t3jQthi0WIZTo34sRUsfix7mzI3UKYEXGQHy8BN81-nJWWeYfRedGRnAj4jw"/>
+<div class="absolute inset-0 bg-gradient-to-b from-surface-dim via-primary-dim/20 to-surface-dim"></div>
+</div>
+<div class="container mx-auto px-6 relative z-10 text-center" data-reveal="zoom">
+<span class="material-symbols-outlined text-primary text-7xl opacity-50 mb-8" data-icon="format_quote">format_quote</span>
+<blockquote class="font-headline text-4xl md:text-7xl font-black uppercase tracking-tighter max-w-5xl mx-auto leading-none mb-8 italic">
+                "Dreams are for those who dare <br/>to make them <span class="text-primary-dim">reality</span>."
+            </blockquote>
+<div class="flex items-center justify-center gap-4">
+<div class="h-px w-12 bg-primary"></div>
+<cite class="font-headline text-xl font-bold not-italic tracking-[0.3em]">THE CAPTAIN</cite>
+<div class="h-px w-12 bg-primary"></div>
+</div>
+</div>
+</section>
+<!-- 5. CTA SECTION -->
+<section class="py-24 bg-primary text-on-primary-fixed">
+<div class="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-12">
+<div class="max-w-2xl" data-reveal="fade-left">
+<h2 class="font-headline text-5xl md:text-7xl font-black uppercase leading-none mb-6">READY TO BUILD YOUR DREAM?</h2>
+<p class="font-body text-on-primary-fixed/80 text-xl font-semibold">Join the crew and dominate the digital frontier.</p>
+</div>
+<button class="bg-black text-white px-12 py-6 font-headline font-black text-2xl uppercase tracking-widest hover:scale-105 active:scale-95 transition-all shadow-[10px_10px_0px_rgba(255,255,255,1)] hover:shadow-[5px_5px_0px_rgba(255,255,255,1)]" data-reveal="fade-right">
+                Join Now
+            </button>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SCROLL REVEAL + COUNTER LOGIC                          -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<script>
+(function() {
+  /* ── IntersectionObserver scroll reveal ── */
+  const revealEls = document.querySelectorAll('[data-reveal], [data-stagger]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  /* ── Animated count-up numbers ── */
+  function animateCount(el) {
+    const target = parseInt(el.dataset.target, 10);
+    const suffix = el.dataset.suffix || '';
+    const duration = 1800;
+    const start = performance.now();
+    function step(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      /* ease-out cubic */
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const val = Math.floor(eased * target);
+      el.textContent = val.toLocaleString() + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* Trigger counters when their stagger parent is revealed */
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.count-up').forEach(animateCount);
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('[data-stagger]').forEach(el => counterObserver.observe(el));
+})();
+</script>
+
+<!-- 6. FOOTER -->
+<footer class="bg-neutral-950 font-['Space_Grotesk'] uppercase text-[10px] tracking-[0.2em] font-light">
+<div class="w-full py-12 px-8 flex flex-col md:flex-row justify-between items-center gap-8 border-t border-neutral-900/50">
+<div class="flex flex-col items-center md:items-start gap-4">
+<div class="text-red-600 text-2xl font-black tracking-tighter italic mb-4">REBEL_SOUL</div>
+<div class="text-neutral-600">© 2024 THE DIGITAL REBEL’S MANIFESTO. 自由.</div>
+</div>
+<div class="flex flex-wrap justify-center gap-12">
+<div class="flex flex-col gap-3">
+<span class="text-white mb-2">SYSTEM</span>
+<a class="text-neutral-600 hover:text-red-500 transition-colors tracking-[0.3em]" href="#">PRIVACY</a>
+<a class="text-neutral-600 hover:text-red-500 transition-colors tracking-[0.3em]" href="#">TERMS</a>
+<a class="text-neutral-600 hover:text-red-500 transition-colors tracking-[0.3em]" href="#">MANIFESTO</a>
+</div>
+<div class="flex flex-col gap-3">
+<span class="text-white mb-2">CONNECT</span>
+<a class="text-neutral-600 hover:text-red-500 transition-colors tracking-[0.3em]" href="#">TWITTER</a>
+<a class="text-neutral-600 hover:text-red-500 transition-colors tracking-[0.3em]" href="#">GITHUB</a>
+<a class="text-neutral-600 hover:text-red-500 transition-colors tracking-[0.3em]" href="#">DISCORD</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Decorative Canvas Overlay -->
+<div class="fixed inset-0 pointer-events-none z-[100] grain-overlay"></div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- RED FLAME ANIMATION — Gear Force Redux                  -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<canvas id="flame-canvas"></canvas>
+<script>
+(function () {
+  const canvas = document.getElementById('flame-canvas');
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width  = window.innerWidth;
+    canvas.height = 200;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  /* ── Wave layers — each creates one "band" of fire ── */
+  /* amp: how tall the peaks are (px)
+     speed: how fast the phase moves
+     freq: how many waves across the screen
+     yBase: vertical position (from bottom of canvas)
+     colors: [bottom rgba, mid rgba, top rgba]           */
+  const layers = [
+    /* Layer 0 — wide hot base, orange-red */
+    { amp: 18, speed: 0.018, freq: 3.2,  yBase: 0,   phase: 0,
+      colors: ['rgba(255,100,0,0.95)', 'rgba(255,30,0,0.55)', 'rgba(180,0,0,0)'] },
+    /* Layer 1 — mid crimson band */
+    { amp: 28, speed: 0.024, freq: 2.5,  yBase: 30,  phase: 1.2,
+      colors: ['rgba(220,10,0,0.85)',  'rgba(180,0,0,0.4)',   'rgba(100,0,0,0)'] },
+    /* Layer 2 — tall dark-red fade */
+    { amp: 40, speed: 0.030, freq: 1.9,  yBase: 65,  phase: 2.5,
+      colors: ['rgba(160,0,0,0.70)',   'rgba(100,0,0,0.25)',  'rgba(50,0,0,0)']  },
+    /* Layer 3 — tallest, wispy dark plume */
+    { amp: 55, speed: 0.014, freq: 1.3,  yBase: 105, phase: 0.8,
+      colors: ['rgba(100,0,0,0.45)',   'rgba(60,0,0,0.12)',   'rgba(0,0,0,0)']   },
+    /* Layer 4 — bright inner glow rim at very bottom */
+    { amp: 10, speed: 0.040, freq: 4.5,  yBase: -8,  phase: 3.1,
+      colors: ['rgba(255,180,40,1.0)', 'rgba(255,60,0,0.7)', 'rgba(200,0,0,0)'] },
+  ];
+
+  /* Build a filled wave path that fans upward                           *
+   * The wave top-edge is a sine curve with peaks going UP from yBase.  *
+   * We fill from yBase down to the canvas bottom.                       */
+  function drawLayer(layer, W, H) {
+    const { amp, freq, yBase, phase } = layer;
+    const baseY = H - yBase;   /* pixel row of this layer's baseline */
+
+    /* Gradient: solid at baseY, transparent amp*2 px higher */
+    const gradTop    = baseY - amp * 2.4;
+    const grad = ctx.createLinearGradient(0, gradTop, 0, baseY);
+    grad.addColorStop(0,    layer.colors[2]);
+    grad.addColorStop(0.45, layer.colors[1]);
+    grad.addColorStop(1,    layer.colors[0]);
+
+    ctx.beginPath();
+    ctx.moveTo(0, baseY);
+
+    /* Draw sine wave across the top edge */
+    const steps = Math.ceil(W / 3);   /* one point per 3px — smooth enough */
+    for (let i = 0; i <= steps; i++) {
+      const x  = (i / steps) * W;
+      /* Two overlapping sines with different frequencies for organic look */
+      const y  = baseY
+               - amp * Math.sin(x * freq * Math.PI / W + phase)
+               - amp * 0.35 * Math.sin(x * freq * 1.7 * Math.PI / W - phase * 0.6);
+      if (i === 0) ctx.moveTo(x, y);
+      else         ctx.lineTo(x, y);
+    }
+
+    /* Close down to canvas bottom-right → bottom-left */
+    ctx.lineTo(W, H);
+    ctx.lineTo(0, H);
+    ctx.closePath();
+
+    ctx.fillStyle = grad;
+    ctx.fill();
+  }
+
+  let t = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    /* Advance each layer's phase at its own speed */
+    layers.forEach(l => { l.phase += l.speed; });
+
+    /* Draw back-to-front (darkest/tallest first) */
+    const order = [3, 2, 1, 0, 4];
+    order.forEach(i => drawLayer(layers[i], canvas.width, canvas.height));
+
+    requestAnimationFrame(draw);
+  }
+
+  /* ── Scroll-based flame fade ────────────────────── */
+  /* The hero section is the first <section> after the nav.    *
+   * Flame is full opacity at scroll=0, fades as hero exits,   *
+   * and goes fully invisible once hero is out of view.         */
+  function updateFlameOpacity() {
+    const hero = document.querySelector('section');  /* first section = hero */
+    if (!hero) return;
+    const heroBottom = hero.getBoundingClientRect().bottom;
+    const heroHeight = hero.offsetHeight;
+    /* Start fading at 50% of hero height scrolled, finish at heroBottom <= 0 */
+    const fadeStart = heroHeight * 0.5;
+    const fadeEnd   = 0;
+    /* heroBottom goes from heroHeight (top of page) down to 0 and below */
+    const progress  = Math.max(0, Math.min(1, (heroBottom - fadeEnd) / (fadeStart - fadeEnd + 1)));
+    canvas.style.opacity = progress;
+  }
+
+  /* Run once on load + on every scroll */
+  updateFlameOpacity();
+  window.addEventListener('scroll', updateFlameOpacity, { passive: true });
+
+  draw();
+})();
+</script>
+</body></html>
